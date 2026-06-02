@@ -108,10 +108,12 @@ tags: [{tags_yaml}]
 - Resolution: {width}x{height}
 """
 
-    # Save card
+    # Save card. Append the image's unique stem (carries a per-image hash) so cards
+    # created within the same second don't collide on zettel_id + slug and overwrite.
     ZETTEL_INDEX.mkdir(parents=True, exist_ok=True)
-    slug = _slugify(desc)[:60]
-    card_path = ZETTEL_INDEX / f"{zettel_id}_{slug}.md"
+    slug = _slugify(desc)[:50]
+    uniq = _slugify(Path(image_path).stem)[-12:]
+    card_path = ZETTEL_INDEX / f"{zettel_id}_{slug}_{uniq}.md"
     card_path.write_text(card_content, encoding="utf-8")
     return card_path
 
