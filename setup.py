@@ -5,7 +5,7 @@ setup(
     version="0.1.0",
     packages=find_packages(),
     install_requires=[
-        "duckduckgo_search",
+        "ddgs",  # successor to duckduckgo_search (dead); web image search for fetch_web_artists
         "requests",
         "Pillow",
         "PyYAML",
